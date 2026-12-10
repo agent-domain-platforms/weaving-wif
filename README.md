@@ -4,6 +4,10 @@ Edit threading and treadling in an existing four-shaft WIF 1.1 draft while prese
 
 agent-domain-weaving 0.1.0a3 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
 
+## Existing-tool integration example
+
+[Bounded WIF exchange with Weave Generator](https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/wif-interoperability/) provides runnable source, tested versions and explicit interoperability limits. [Example source](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/wif-interoperability) is maintained in the canonical repository separately from this unchanged release snapshot. This is a maintainer-authored integration, not an official upstream extension or endorsement.
+
 ## Supported inputs
 
 - WIF 1.1 in ASCII or UTF-8 with an optional BOM, up to 1 MiB
