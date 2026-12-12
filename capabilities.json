@@ -6,17 +6,17 @@
   "relative_paths_base": "repository-root",
   "repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
   "distribution": {
-    "tag": "v0.1.0-alpha.3",
-    "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
-    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3",
-    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/release-manifest.json",
-    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS"
+    "tag": "v0.1.0-alpha.6",
+    "source_commit": "50ef91f22600faefcc280af56d37a431d22a3446",
+    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.6",
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/SHA256SUMS"
   },
   "platforms": [
     {
       "domain": "weaving",
       "name": "agent-domain-weaving",
-      "version": "0.1.0a3",
+      "version": "0.1.0a4",
       "runtime": "python>=3.10",
       "cli": "adp-weaving",
       "capability": "packages/weaving/src/agent_domain_weaving/capability.json",
@@ -24,19 +24,19 @@
       "readme": "packages/weaving/README.md",
       "source": "packages/weaving",
       "license": "Apache-2.0",
-      "introduction": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/1f7bba9144adb5e41258e6be2a3da390a6bb956a/docs/platforms/weaving.md",
+      "introduction": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/50ef91f22600faefcc280af56d37a431d22a3446/docs/platforms/weaving.md",
       "release_assets": [
         {
-          "filename": "agent_domain_weaving-0.1.0a3-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_weaving-0.1.0a3-py3-none-any.whl",
-          "sha256": "67b3573fc5d66c88648c6387231825ba2185a983369169db89a9e66a027d671a",
-          "size_bytes": 29316
+          "filename": "agent_domain_weaving-0.1.0a4-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/agent_domain_weaving-0.1.0a4-py3-none-any.whl",
+          "sha256": "5b44644c0f97f2c3e21b5dc12bbe8ab5091ee0cee081cc6ea46e53792e6b337f",
+          "size_bytes": 29583
         },
         {
-          "filename": "agent_domain_weaving-0.1.0a3.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_weaving-0.1.0a3.tar.gz",
-          "sha256": "d2b054c5a097c7fdff782a7d1d508caea0aa941bed0e442d34d390148c96eb3b",
-          "size_bytes": 39329
+          "filename": "agent_domain_weaving-0.1.0a4.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/agent_domain_weaving-0.1.0a4.tar.gz",
+          "sha256": "395b82a2ff6f7145c865611963d1ea4aa95d0841852804de2f3d99f9e8a557ed",
+          "size_bytes": 40899
         }
       ],
       "install_argv": [
@@ -44,7 +44,7 @@
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_weaving-0.1.0a3-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/agent_domain_weaving-0.1.0a4-py3-none-any.whl"
       ],
       "capability_argv": [
         "adp-weaving",
@@ -61,7 +61,7 @@
           "requirement": "Local export filesystem supporting hard links; output directory must exist"
         }
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/weaving/src/agent_domain_weaving/capability.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.6/packages/weaving/src/agent_domain_weaving/capability.json",
       "selection_hints": {
         "task_phrases": [
           "Change one warp end's shaft and selected picks in an existing WIF.",
@@ -71,7 +71,8 @@
         ],
         "accepted_inputs": [
           "WIF 1.1 in ASCII or UTF-8 with an optional BOM, up to 1 MiB",
-          "Four-shaft WIF with 1-8 treadles, up to 400 ends and 400 picks, explicit shed direction, dense assignments, one shaft per end and one treadle per pick, and RGB range 0,255"
+          "Four-shaft WIF with 1-8 treadles, up to 400 ends and 400 picks, explicit shed direction, dense assignments, one shaft per end and one treadle per pick, and RGB range 0,255",
+          "Each axis has a valid default color or a complete explicit per-thread color list; supplied defaults remain validated."
         ],
         "outputs": [
           "New WIF 1.1 with bytes outside the edited numeric tokens preserved",

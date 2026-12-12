@@ -2,7 +2,7 @@
 
 Edit threading and treadling in an existing four-shaft WIF 1.1 draft while preserving bytes outside the changed assignments. Derive a drawdown, audit floats on either face, and export the committed draft from a local JSON CLI.
 
-agent-domain-weaving 0.1.0a3 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
+agent-domain-weaving 0.1.0a4 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
 
 ## Existing-tool integration example
 
@@ -12,13 +12,14 @@ agent-domain-weaving 0.1.0a3 is an experimental alpha. This source distribution 
 
 - WIF 1.1 in ASCII or UTF-8 with an optional BOM, up to 1 MiB
 - Four-shaft WIF with 1-8 treadles, up to 400 ends and 400 picks, explicit shed direction, dense assignments, one shaft per end and one treadle per pick, and RGB range 0,255
+- Each axis has a valid default color or a complete explicit per-thread color list; supplied defaults remain validated.
 
 ## Compose operations
 
 - Reassign the shaft for one warp end and update selected picks on the same candidate, then derive, validate and export.
 - Check finite and repeat-boundary floats under a caller-defined policy before committing a treadling alternative.
 
-The [CLI reference and worked examples](packages/weaving/README.md) show how to pass state, validation, artifact and operation references between commands. The [capability contract](packages/weaving/src/agent_domain_weaving/capability.json) defines the exact request and response fields. The [platform overview](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/1f7bba9144adb5e41258e6be2a3da390a6bb956a/docs/platforms/weaving.md) describes release verification.
+The [CLI reference and worked examples](packages/weaving/README.md) show how to pass state, validation, artifact and operation references between commands. The [capability contract](packages/weaving/src/agent_domain_weaving/capability.json) defines the exact request and response fields. The [platform overview](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/50ef91f22600faefcc280af56d37a431d22a3446/docs/platforms/weaving.md) describes release verification.
 
 ### Profile limits
 
@@ -29,25 +30,25 @@ The [CLI reference and worked examples](packages/weaving/README.md) show how to 
 
 ## Install a verified release
 
-Use an existing local export directory on a filesystem that supports hard links.
+Use an existing local export directory on a filesystem that supports hard links. Each axis needs a valid default color or a complete explicit per-thread color list. The skills-v0.1.2 guide selects the same weaving 0.1.0a4 archive.
 
-Download the wheel or npm archive and compare its SHA-256 against the [published checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS) and [release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/release-manifest.json). Run these commands in an activated virtual environment. Adjust the archive path to match its download location.
+Download the wheel or npm archive and compare its SHA-256 against the [published checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/SHA256SUMS) and [release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/release-manifest.json). Run these commands in an activated virtual environment. Adjust the archive path to match its download location.
 
 ```sh
-python -m pip install ./agent_domain_weaving-0.1.0a3-py3-none-any.whl
+python -m pip install ./agent_domain_weaving-0.1.0a4-py3-none-any.whl
 adp-weaving capabilities
 ```
 
 | Archive | SHA-256 |
 | --- | --- |
-| [agent_domain_weaving-0.1.0a3-py3-none-any.whl](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_weaving-0.1.0a3-py3-none-any.whl) | `67b3573fc5d66c88648c6387231825ba2185a983369169db89a9e66a027d671a` |
-| [agent_domain_weaving-0.1.0a3.tar.gz](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_weaving-0.1.0a3.tar.gz) | `d2b054c5a097c7fdff782a7d1d508caea0aa941bed0e442d34d390148c96eb3b` |
+| [agent_domain_weaving-0.1.0a4-py3-none-any.whl](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/agent_domain_weaving-0.1.0a4-py3-none-any.whl) | `5b44644c0f97f2c3e21b5dc12bbe8ab5091ee0cee081cc6ea46e53792e6b337f` |
+| [agent_domain_weaving-0.1.0a4.tar.gz](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.6/agent_domain_weaving-0.1.0a4.tar.gz) | `395b82a2ff6f7145c865611963d1ea4aa95d0841852804de2f3d99f9e8a557ed` |
 
-[Canonical release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3)
+[Canonical release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.6)
 
 ## Test this checkout
 
-Use an existing local export directory on a filesystem that supports hard links.
+Use an existing local export directory on a filesystem that supports hard links. Each axis needs a valid default color or a complete explicit per-thread color list. The skills-v0.1.2 guide selects the same weaving 0.1.0a4 archive.
 
 ```sh
 cd packages/weaving
