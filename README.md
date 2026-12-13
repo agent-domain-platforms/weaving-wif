@@ -1,8 +1,36 @@
 # WIF weaving draft editing, drawdown and float checks
 
+## Which treadle will shorten this float?
+
+Treadle 1 at pick 2 leaves an unbounded warp float. Treadle 4 passes the three-crossing limit on both faces. This example uses synthetic inputs.
+
+[float-check.json](examples/verified/weaving/sample/float-check.json) · [edited.wif](examples/verified/weaving/sample/edited.wif) · [Check results](examples/verified/weaving/sample/workflow-result.json) · [How it works](examples/verified/weaving/README.md)
+
 Search for treadling changes that meet float limits across repeat boundaries. Edit a four- or eight-shaft WIF while preserving metadata and color assignments.
 
 agent-domain-weaving 0.1.0a5 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
+
+[Input limits and commands](packages/weaving/README.md) · [Agent guide](skills/wif-weaving/SKILL.md) · [Machine-readable index](capabilities.json)
+
+## Check the example offline
+
+Use Python 3.12 at the root of this checkout. These commands show requirements and compare the bundled files with the saved receipt. They need no package installation.
+
+```sh
+python tools/try_workflow.py weaving --plan
+python tools/try_workflow.py weaving --verify examples/verified/weaving/sample
+```
+
+### Repeat the workflow
+
+Use a fresh output directory. The run downloads and checks the archive, installs dependencies temporarily and writes local files. It uploads nothing.
+
+```sh
+python tools/try_workflow.py weaving --out trial-weaving
+python tools/try_workflow.py weaving --verify trial-weaving
+```
+
+If you tried it, you can [report an outcome or a blocker](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml). Reports are public. Omit private files, paths and personal details. Agents need user permission to post.
 
 ## Existing-tool integration example
 
@@ -59,7 +87,7 @@ python -m pip install . pytest
 python -m pytest -q
 ```
 
-See the [package README](packages/weaving/README.md) for setup and the [domain index](capabilities.json) for machine-readable release information. See the [optional Skill](skills/wif-weaving/SKILL.md) for agent guidance.
+See the [package README](packages/weaving/README.md) for setup and the [domain index](capabilities.json) for machine-readable release information.
 
 ## Source and contributions
 

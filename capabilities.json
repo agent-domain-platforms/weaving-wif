@@ -98,5 +98,52 @@
       }
     }
   ],
-  "optional_skill": "skills/wif-weaving/SKILL.md"
+  "optional_skill": "skills/wif-weaving/SKILL.md",
+  "worked_example": {
+    "question": "Which treadle will shorten this float?",
+    "before": "Treadle 1 at pick 2 leaves an unbounded warp float",
+    "after": "Treadle 4 passes the three-crossing limit on both faces",
+    "input_kind": "synthetic",
+    "runner": "Python 3.12",
+    "side_effects": "Run downloads a verified package, installs dependencies temporarily and creates local files. Plan and verify work offline.",
+    "plan_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "weaving",
+      "--plan"
+    ],
+    "run_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "weaving",
+      "--out",
+      "trial-weaving"
+    ],
+    "verify_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "weaving",
+      "--verify",
+      "trial-weaving"
+    ],
+    "verify_sample_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "weaving",
+      "--verify",
+      "examples/verified/weaving/sample"
+    ],
+    "guide": "examples/verified/weaving/README.md",
+    "receipt": "examples/verified/weaving/sample/workflow-result.json",
+    "artifacts": [
+      "examples/verified/weaving/sample/float-check.json",
+      "examples/verified/weaving/sample/edited.wif"
+    ],
+    "sha256": {
+      "examples/verified/weaving/sample/edited.wif": "7a7b828d454e8782cb215aa44e7caad10f6594c5ecbecdfc7132733c0fd6fe66",
+      "examples/verified/weaving/sample/float-check.json": "f635b824d90228c9d5195291a35a255185205d5e5a63ffc825678b3dcc481e5a",
+      "examples/verified/weaving/sample/byte-check.json": "3bf93a40376af7502442837446c1f65fcb9fe967e2ac580e35d98df1e77aad7e",
+      "examples/verified/weaving/sample/workflow-result.json": "8bdb864c959bb9e88776849bc661ef9ab17911330e16379d6d014f2544bf6c4a"
+    }
+  }
 }

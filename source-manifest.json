@@ -11,15 +11,26 @@
     "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
     "path": "capabilities.json"
   },
+  "skill": {
+    "tag": "skills-v0.1.3",
+    "commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+    "path": "skills/wif-weaving"
+  },
+  "example": {
+    "tag": "skills-v0.1.3",
+    "commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+    "path": "examples/verified/weaving",
+    "catalog": "site/catalog.json"
+  },
   "generator": {
     "path": "tools/build_domain_distributions.py",
-    "sha256": "0b85dc2a6250bb6d08c72c4679e2f7f7781175d525a7db77f5c68e1f8efcc478"
+    "sha256": "211883aa626c13fb45641ac8b5759a0d3913768032da170b1ebed3cd1a911764"
   },
   "files": {
     ".gitattributes": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
       "source_path": ".gitattributes",
-      "sha256": "08cbc089f28b665077122216f0763570b2dcc833ed8cdde1b4d225dbe844dd97"
+      "sha256": "79fba5133d12b0c2ccfb1142a45c1704fc7724ea024272f5b0a67bb7730965fd"
     },
     ".gitignore": {
       "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -32,10 +43,40 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "README.md": {
-      "sha256": "529c9204c581930fee116cca7c94e607ab79b3b6ee73cc0849ff499dd523a82d"
+      "sha256": "6c3cbd64c4370326ba35553f793e0803e6dd5d380a00d20d4e77f971fca02937"
     },
     "capabilities.json": {
-      "sha256": "41d8638416122ea74b34e9c2cfd36176316ccb198e6d16a1099fd547fb9bd92c"
+      "sha256": "c4913255958b2f22ce5f132f9b47638652eefc8719217fb468bb82bb198c00ed"
+    },
+    "examples/verified/weaving/README.md": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "examples/verified/weaving/README.md",
+      "sha256": "eea2f43aa16e2683cd2c62471d14446f1e5abfb3432465afea1da8c4300ea185"
+    },
+    "examples/verified/weaving/run.py": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "examples/verified/weaving/run.py",
+      "sha256": "809eea55e5e5c1095c0dd9dca8e6e95a04c36e0e8f3cc8d29244b93145e95ebb"
+    },
+    "examples/verified/weaving/sample/byte-check.json": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "examples/verified/weaving/sample/byte-check.json",
+      "sha256": "3bf93a40376af7502442837446c1f65fcb9fe967e2ac580e35d98df1e77aad7e"
+    },
+    "examples/verified/weaving/sample/edited.wif": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "examples/verified/weaving/sample/edited.wif",
+      "sha256": "7a7b828d454e8782cb215aa44e7caad10f6594c5ecbecdfc7132733c0fd6fe66"
+    },
+    "examples/verified/weaving/sample/float-check.json": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "examples/verified/weaving/sample/float-check.json",
+      "sha256": "f635b824d90228c9d5195291a35a255185205d5e5a63ffc825678b3dcc481e5a"
+    },
+    "examples/verified/weaving/sample/workflow-result.json": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "examples/verified/weaving/sample/workflow-result.json",
+      "sha256": "8bdb864c959bb9e88776849bc661ef9ab17911330e16379d6d014f2544bf6c4a"
     },
     "packages/weaving/LICENSE": {
       "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -123,14 +164,14 @@
       "sha256": "8face7348df04a0828c00606bfe925ebc5a06a71f28230d0a6431de5284b437a"
     },
     "skills/wif-weaving/SKILL.md": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
       "source_path": "skills/wif-weaving/SKILL.md",
-      "sha256": "9bd9d7f792ec36356832986ec823bb3ffd3ab96ee409b934dc7d270a37ea4515"
+      "sha256": "bf03bbc13e8ec6acac99c29ef0b5ab958b1cc8adedf52386d4645a0baebcfdce"
+    },
+    "tools/try_workflow.py": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "tools/try_workflow.py",
+      "sha256": "18b6717241b744dda61e7e64720bec4ee3eac2c5b02a03ba76fe9e6711f0fa96"
     }
-  },
-  "skill": {
-    "tag": "v0.1.0-alpha.9",
-    "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
-    "path": "skills/wif-weaving"
   }
 }
