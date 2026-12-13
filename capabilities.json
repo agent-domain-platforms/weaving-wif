@@ -126,6 +126,13 @@
       "--verify",
       "trial-weaving"
     ],
+    "summary_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "weaving",
+      "--summary",
+      "trial-weaving"
+    ],
     "verify_sample_argv": [
       "python",
       "tools/try_workflow.py",
@@ -133,6 +140,52 @@
       "--verify",
       "examples/verified/weaving/sample"
     ],
+    "local_source": {
+      "cwd": "repository-root",
+      "python": "3.12",
+      "run_argv": [
+        "python",
+        "-I",
+        "-S",
+        "-B",
+        "tools/try_workflow.py",
+        "weaving",
+        "--checkout",
+        "--out",
+        "local-weaving"
+      ],
+      "verify_argv": [
+        "python",
+        "-I",
+        "-S",
+        "-B",
+        "tools/try_workflow.py",
+        "weaving",
+        "--verify",
+        "local-weaving"
+      ],
+      "summary_argv": [
+        "python",
+        "-I",
+        "-S",
+        "-B",
+        "tools/try_workflow.py",
+        "weaving",
+        "--summary",
+        "local-weaving"
+      ],
+      "cli_prefix": [
+        "python",
+        "-I",
+        "-S",
+        "-B",
+        "tools/source_cli.py",
+        "weaving"
+      ],
+      "package_install": false,
+      "network_after_extraction": false,
+      "notes": "Uses local source. Creates a fresh output directory."
+    },
     "guide": "examples/verified/weaving/README.md",
     "receipt": "examples/verified/weaving/sample/workflow-result.json",
     "artifacts": [

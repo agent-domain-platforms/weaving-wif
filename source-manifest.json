@@ -12,23 +12,23 @@
     "path": "capabilities.json"
   },
   "skill": {
-    "tag": "skills-v0.1.3",
-    "commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+    "tag": "skills-v0.1.4",
+    "commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
     "path": "skills/wif-weaving"
   },
   "example": {
-    "tag": "skills-v0.1.3",
-    "commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+    "tag": "skills-v0.1.4",
+    "commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
     "path": "examples/verified/weaving",
     "catalog": "site/catalog.json"
   },
   "generator": {
     "path": "tools/build_domain_distributions.py",
-    "sha256": "211883aa626c13fb45641ac8b5759a0d3913768032da170b1ebed3cd1a911764"
+    "sha256": "b698dee9f6337c8c8786e7d7035c6d166980779d45d95307fc6d12b3e3a3ac1f"
   },
   "files": {
     ".gitattributes": {
-      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": ".gitattributes",
       "sha256": "79fba5133d12b0c2ccfb1142a45c1704fc7724ea024272f5b0a67bb7730965fd"
     },
@@ -43,38 +43,38 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "README.md": {
-      "sha256": "6c3cbd64c4370326ba35553f793e0803e6dd5d380a00d20d4e77f971fca02937"
+      "sha256": "b5eed46482054bdc079e0ab1968fa01029f4f44b5e276081d34473691fe67ecd"
     },
     "capabilities.json": {
-      "sha256": "c4913255958b2f22ce5f132f9b47638652eefc8719217fb468bb82bb198c00ed"
+      "sha256": "62750c2ccf3b93d712ae6738d1cd478dadba614a115db108939eeb3642d1ac06"
     },
     "examples/verified/weaving/README.md": {
-      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": "examples/verified/weaving/README.md",
       "sha256": "eea2f43aa16e2683cd2c62471d14446f1e5abfb3432465afea1da8c4300ea185"
     },
     "examples/verified/weaving/run.py": {
-      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": "examples/verified/weaving/run.py",
-      "sha256": "809eea55e5e5c1095c0dd9dca8e6e95a04c36e0e8f3cc8d29244b93145e95ebb"
+      "sha256": "2b03f9f5cc2123fa557587cb9deea49eab8aa8d62caa32bc5c5b4db4cef6ac77"
     },
     "examples/verified/weaving/sample/byte-check.json": {
-      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": "examples/verified/weaving/sample/byte-check.json",
       "sha256": "3bf93a40376af7502442837446c1f65fcb9fe967e2ac580e35d98df1e77aad7e"
     },
     "examples/verified/weaving/sample/edited.wif": {
-      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": "examples/verified/weaving/sample/edited.wif",
       "sha256": "7a7b828d454e8782cb215aa44e7caad10f6594c5ecbecdfc7132733c0fd6fe66"
     },
     "examples/verified/weaving/sample/float-check.json": {
-      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": "examples/verified/weaving/sample/float-check.json",
       "sha256": "f635b824d90228c9d5195291a35a255185205d5e5a63ffc825678b3dcc481e5a"
     },
     "examples/verified/weaving/sample/workflow-result.json": {
-      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": "examples/verified/weaving/sample/workflow-result.json",
       "sha256": "8bdb864c959bb9e88776849bc661ef9ab17911330e16379d6d014f2544bf6c4a"
     },
@@ -164,14 +164,19 @@
       "sha256": "8face7348df04a0828c00606bfe925ebc5a06a71f28230d0a6431de5284b437a"
     },
     "skills/wif-weaving/SKILL.md": {
-      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": "skills/wif-weaving/SKILL.md",
-      "sha256": "bf03bbc13e8ec6acac99c29ef0b5ab958b1cc8adedf52386d4645a0baebcfdce"
+      "sha256": "17b8d9e0bd1f910496627ad8cd7c82c25a53c7a7f963661a94421f37622629e2"
+    },
+    "tools/source_cli.py": {
+      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_path": "tools/source_cli.py",
+      "sha256": "4b3b73d1a6955bd15e971686e3090db15ce460d494856a1a655e6322ac35da5e"
     },
     "tools/try_workflow.py": {
-      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": "tools/try_workflow.py",
-      "sha256": "18b6717241b744dda61e7e64720bec4ee3eac2c5b02a03ba76fe9e6711f0fa96"
+      "sha256": "16feeb3a8241e082d9e58435a8801018b48acac05dcab6a31402b2d811c48caf"
     }
   }
 }

@@ -1,10 +1,12 @@
 # WIF weaving draft editing, drawdown and float checks
 
+Edit threading and treadling in a four- or eight-shaft WIF. Check the weaving drawdown and repeat floats on both faces before committing the change.
+
 ## Which treadle will shorten this float?
 
 Treadle 1 at pick 2 leaves an unbounded warp float. Treadle 4 passes the three-crossing limit on both faces. This example uses synthetic inputs.
 
-[float-check.json](examples/verified/weaving/sample/float-check.json) · [edited.wif](examples/verified/weaving/sample/edited.wif) · [Check results](examples/verified/weaving/sample/workflow-result.json) · [How it works](examples/verified/weaving/README.md)
+[float-check.json](examples/verified/weaving/sample/float-check.json) · [edited.wif](examples/verified/weaving/sample/edited.wif) · [How to check both sides of a repeating draft and preserve unedited WIF bytes](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.4/examples/decisions/weaving) · [Check results](examples/verified/weaving/sample/workflow-result.json) · [How it works](examples/verified/weaving/README.md)
 
 Search for treadling changes that meet float limits across repeat boundaries. Edit a four- or eight-shaft WIF while preserving metadata and color assignments.
 
@@ -21,16 +23,29 @@ python tools/try_workflow.py weaving --plan
 python tools/try_workflow.py weaving --verify examples/verified/weaving/sample
 ```
 
-### Repeat the workflow
+### Run from this source tree
+
+With Python 3.12 and a trusted checkout, run these commands from its root. The first creates a new directory. All three run offline, without installing the package.
+
+```sh
+python -I -S -B tools/try_workflow.py weaving --checkout --out local-weaving
+python -I -S -B tools/try_workflow.py weaving --verify local-weaving
+python -I -S -B tools/try_workflow.py weaving --summary local-weaving
+```
+
+To work on your own inputs, use `python -I -S -B tools/source_cli.py weaving --help` and check the [supported profile](packages/weaving/README.md).
+
+### Repeat the workflow with the release archive
 
 Use a fresh output directory. The run downloads and checks the archive, installs dependencies temporarily and writes local files. It uploads nothing.
 
 ```sh
 python tools/try_workflow.py weaving --out trial-weaving
 python tools/try_workflow.py weaving --verify trial-weaving
+python tools/try_workflow.py weaving --summary trial-weaving
 ```
 
-If you tried it, you can [report an outcome or a blocker](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml). Reports are public. Omit private files, paths and personal details. Agents need user permission to post.
+The summary checks the bundled run locally. It leaves out personal paths and file contents. You can [report an outcome or a blocker](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml). Reports are public. Omit private files, paths and personal details. Agents need user permission to post.
 
 ## Existing-tool integration example
 
