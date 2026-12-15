@@ -24,7 +24,7 @@
   },
   "generator": {
     "path": "tools/build_domain_distributions.py",
-    "sha256": "b698dee9f6337c8c8786e7d7035c6d166980779d45d95307fc6d12b3e3a3ac1f"
+    "sha256": "6f7ab80f063cfb06d3305cb5fb286cdbb9f70a0b4ae536ecbe70fbc72b25d1b9"
   },
   "files": {
     ".gitattributes": {
@@ -43,10 +43,10 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "README.md": {
-      "sha256": "b5eed46482054bdc079e0ab1968fa01029f4f44b5e276081d34473691fe67ecd"
+      "sha256": "81a3e415d49abc5743e3526f7f4d89ece6469cff2ffcba945370e275eb713030"
     },
     "capabilities.json": {
-      "sha256": "62750c2ccf3b93d712ae6738d1cd478dadba614a115db108939eeb3642d1ac06"
+      "sha256": "1a8c8890f227303374b70eca97586e32fae2190b3a5bab927a6ba1efda0a0b66"
     },
     "examples/verified/weaving/README.md": {
       "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
@@ -77,6 +77,9 @@
       "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": "examples/verified/weaving/sample/workflow-result.json",
       "sha256": "8bdb864c959bb9e88776849bc661ef9ab17911330e16379d6d014f2544bf6c4a"
+    },
+    "first-check.json": {
+      "sha256": "3422d43e7e789328a4948dbaf7c3613dbc07ea6deeef7d5e9a3fc241788831ae"
     },
     "packages/weaving/LICENSE": {
       "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -178,5 +181,13 @@
       "source_path": "tools/try_workflow.py",
       "sha256": "16feeb3a8241e082d9e58435a8801018b48acac05dcab6a31402b2d811c48caf"
     }
+  },
+  "first_check": {
+    "base_commit": "5eaaacf58e575ce589e3daa7192fdf0daaa77772",
+    "base_path": "site/tasks/weaving/first-check.json",
+    "inputs_path": "docs/first-checks/inputs/weaving.json",
+    "inputs_sha256": "17da36cc00ff22ee4f87bb65160c84e795bfaf669df68255bd931b75782cc987",
+    "helper": "tools/first_checks.py",
+    "helper_sha256": "d70318d15e7eb1a247021c5f523ed66a9bad2f7fea0c3d4a1c9fade78718e8e1"
   }
 }

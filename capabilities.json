@@ -198,5 +198,19 @@
       "examples/verified/weaving/sample/byte-check.json": "3bf93a40376af7502442837446c1f65fcb9fe967e2ac580e35d98df1e77aad7e",
       "examples/verified/weaving/sample/workflow-result.json": "8bdb864c959bb9e88776849bc661ef9ab17911330e16379d6d014f2544bf6c4a"
     }
+  },
+  "first_check": {
+    "path": "first-check.json",
+    "sha256": "3422d43e7e789328a4948dbaf7c3613dbc07ea6deeef7d5e9a3fc241788831ae",
+    "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/#your-files",
+    "version_check": {
+      "argv": [
+        "adp-weaving",
+        "capabilities"
+      ],
+      "json_pointer": "/result/version",
+      "expected": "0.1.0a5",
+      "stop_on_mismatch": true
+    }
   }
 }
