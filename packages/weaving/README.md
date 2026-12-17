@@ -1,5 +1,9 @@
 # Agent Domain Platform · Weaving
 
+Target repository release `v0.1.0-alpha.10` is for Python package `agent-domain-weaving` version `0.1.0a6`. Use these release assets once published. [Target release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_weaving-0.1.0a6-py3-none-any.whl) · [Source archive](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_weaving-0.1.0a6.tar.gz) · [Manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
+
+After [installing the pinned wheel](#install-and-build), run `adp-weaving --version` from that virtual environment. Stop unless the JSON has `ok: true`, `result.name: "agent-domain-weaving"`, and `result.version: "0.1.0a6"`.
+
 **First result with the [synthetic four-shaft WIF](examples/repeat-boundary.wif)**
 
 - Reassign warp end 3 to shaft 1. Check both faces with both axes repeated and a float limit of 3 crossings.
@@ -13,7 +17,7 @@ A local, composable weaving platform for external agents. An agent chooses which
 
 The platform design connects draft input and generation, editing and conversion, derived drawdown and float analysis, loom and production checks, and export with provenance. A Draft groups threading, tie-up, treadling, yarn and color information with a loom profile. Derived artifacts belong to a particular revision and policy. Individual operations can share this state across workflows.
 
-**Current scope (Python package `0.1.0a5`).** Four- and eight-shaft WIF drafts share the same revision, candidate, drawdown, verification, and export commands. The experimental `search` command ranks caller-specified treadling alternatives before editing. See the [release notes](release-notes.md) for version history and the bounded public search trial.
+Four- and eight-shaft WIF drafts share the same revision, candidate, drawdown, verification, and export commands. Experimental `search` ranks caller-specified treadling alternatives. The older `0.1.0a3` supports only the four-shaft profile and has no `search` command. [Older capability card](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/v0.1.0-alpha.3/packages/weaving/src/agent_domain_weaving/capability.json) · [Release notes](release-notes.md)
 
 ## Supported profile
 
@@ -29,15 +33,15 @@ The float report covers both faces and finite or repeated boundaries. The caller
 
 From `packages/weaving`, use CPython 3.10 or newer in a local virtual environment. The installed CLI uses the standard library only and runs offline. The examples use PowerShell 7.3 or newer. On POSIX, use `.venv/bin/python` and `.venv/bin/adp-weaving`.
 
-For a release install, locate the `agent_domain_weaving-0.1.0a5-py3-none-any.whl` asset in the release archive list. Check its filename and version against that release's manifest and compare the downloaded file's SHA-256 with the matching entry in `SHA256SUMS` before installing. You can also build the wheel from this checkout. [GitHub releases](https://github.com/agent-domain-platforms/agent-domain-platforms/releases)
+Once the target release is published, match the wheel filename and package version to its manifest. Compare the downloaded wheel's SHA-256 with the manifest and `SHA256SUMS`, and stop if any value differs. For another tag, use that tag's assets and expected package version together.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\agent_domain_weaving-0.1.0a5-py3-none-any.whl
+Get-FileHash -Algorithm SHA256 .\agent_domain_weaving-0.1.0a6-py3-none-any.whl
 ```
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python -m pip install --no-index --no-deps .\agent_domain_weaving-0.1.0a5-py3-none-any.whl
+.\.venv\Scripts\python -m pip install --no-index --no-deps .\agent_domain_weaving-0.1.0a6-py3-none-any.whl
 .\.venv\Scripts\adp-weaving --version
 ```
 
@@ -49,13 +53,13 @@ python -m venv .venv
 .\.venv\Scripts\adp-weaving --version
 ```
 
-Build the source archive and wheel locally, then install the wheel into a fresh environment.
+Build `dist/agent_domain_weaving-0.1.0a6.tar.gz` and the wheel locally. Install the wheel into a fresh environment and check that `capabilities` reports `result.version` as `0.1.0a6`.
 
 ```powershell
 .\.venv\Scripts\python -m pip install build
 .\.venv\Scripts\python -m build
 python -m venv .release-validation/wheel
-.\.release-validation\wheel\Scripts\python -m pip install --no-index --no-deps .\dist\agent_domain_weaving-0.1.0a5-py3-none-any.whl
+.\.release-validation\wheel\Scripts\python -m pip install --no-index --no-deps .\dist\agent_domain_weaving-0.1.0a6-py3-none-any.whl
 .\.release-validation\wheel\Scripts\adp-weaving capabilities
 ```
 
@@ -66,6 +70,7 @@ Read the [capability card](src/agent_domain_weaving/capability.json) or run `adp
 | Command | References and effects |
 | --- | --- |
 | `inspect` | Check a WIF path without a workspace, read a stored revision or candidate by `--ref`, or resolve the current head by `--draft`. |
+| `compare-edits` (development checkout) | Compare an original WIF and an export against the required final values of approved edits. Read `result.matches` for the verdict. |
 | `import` | Store a supported source WIF as a committed revision. Optionally pin the source SHA-256. |
 | `rethread` | Create a candidate with `--ref REF --end N --shaft N`. The end must already exist and the shaft must be in the draft. |
 | `patch` | Create a candidate with `--ref REF --edits JSON`. The JSON object maps 1-based picks to treadles. |
@@ -77,6 +82,8 @@ Read the [capability card](src/agent_domain_weaving/capability.json) or run `adp
 | `status` | Query the recorded outcome by operation ID. |
 
 State lives in a local SQLite workspace selected by `--state`. Operations that store or export data require an `--operation-id`. Repeating the same arguments returns the recorded result or attempts to resume a pending export. Reusing an ID for a different request produces a conflict. Operation IDs have workspace scope. If source bytes may change, pass the inspected hash to `import --sha256`.
+
+In the development checkout, `inspect --input` returns `error.details.input_sha256` when it reads the whole file within the 1 MiB limit and WIF validation rejects it. The digest covers the bytes just read, including an empty file. File read and size-limit errors omit this field. Keep the relative path alongside the digest when handing off results for files with the same name.
 
 `rethread` and `patch` accept the current head revision or any candidate based on that head. Each returns a candidate `ref` that the next command can use. The result and its operation receipt identify the exact predecessor as `input_ref` and the committed base as `parent_revision`. Candidate creation leaves the head unchanged. In a result, `changes` lists the edited tokens as `{section, index, before, after}` and `changed_cells` describes drawdown differences from that command's input. Alpha 1 workspaces open with the same references. Replayed Alpha 1 receipts keep their original fields, which omit `input_ref` and `changes`.
 
@@ -90,7 +97,11 @@ State lives in a local SQLite workspace selected by `--state`. Operations that s
 
 Use a local filesystem that supports hard links and an existing parent directory for output. Original source files and existing output files remain intact. An interrupted export can be retried with its original arguments. A damaged staging file requires a fresh operation ID. Concurrent external changes and power-loss durability remain unverified. In a drawdown or verification artifact, `sha256` identifies the input snapshot. In an export receipt, it identifies the exported bytes.
 
-`search` checks up to 64 combinations on both faces. By default both boundaries are finite. `--periodic-ends` joins the first and last warp ends, and `--periodic-picks` joins the first and last picks. Passing results rank by fewest changed picks, then fewest changed drawdown cells relative to `input_ref`. Ties use numeric treadle order by increasing pick. Rejected choices report their first violation with zero-based coordinates. An empty `passing` list means no allowed assignment passed. The search records a receipt and leaves the draft unchanged. An agent can apply a passing `edits` object to the exact `input_ref` with `patch`, then obtain candidate-bound evidence with `verify` and commit. If the head has advanced, start again from the current head.
+`search` checks up to 64 combinations on both faces. By default both boundaries are finite. `--periodic-ends` joins the first and last warp ends, and `--periodic-picks` joins the first and last picks. Passing results rank by fewest changed picks, then fewest changed drawdown cells relative to `input_ref`. Ties use numeric treadle order by increasing pick. Float rejections report their first violation with zero-based coordinates. An empty `passing` list means no allowed assignment passed. The search records a receipt and leaves the draft unchanged. An agent can apply a passing `edits` object to the exact `input_ref` with `patch`, then obtain candidate-bound evidence with `verify` and commit. If the head has advanced, start again from the current head.
+
+In the development checkout, `search --protect JSON` takes distinct one-based `[pick, warp end]` pairs from the drawdown at `--ref`. A candidate that changes a protected crossing is excluded before float checks with `reason: protected_crossing_changed` and the changed `crossings`. Each record gives `pick`, `end`, `before`, and `after`. A value of 1 means warp on top. The response includes `protected_crossings` and `protected_index_base: 1` when protection is supplied. Omitting protection or passing `[]` uses the existing ranks, response and operation receipt. Duplicate or out-of-range coordinates return a command error.
+
+In `capabilities`, `commands.search.optional` lists the available flags. `commands.search.rejected_fields` describes the float rejection entry. `commands.search.rejected_variants` describes both rejection forms with a matching JSON Pointer relative to each `result.rejected` entry.
 
 ## Workflows
 
@@ -159,6 +170,12 @@ $saved = Invoke-Weave commit --operation-id commit-choice --ref $chosen.ref --ev
 Invoke-Weave export --operation-id export-choice --ref $saved.ref --out "$demo/selected.wif"
 ```
 
+To try crossing protection, run the following development command after creating `$base` in this workflow and before committing. Both allowed treadles would change the protected crossings, so `passing` is empty and `rejected` lists the affected coordinates. Using `[[2,4]]` lets treadle 4 pass. Apply and verify its edits on the same `input_ref`.
+
+```powershell
+Invoke-Weave search --operation-id protect-pick --ref $base.ref --choices '{"2":[1,4]}' --max-float 3 --periodic-ends --periodic-picks --protect '[[2,1],[2,2],[2,3]]'
+```
+
 ### Preserve an eight-shaft WIF
 
 With the same common setup, use the [synthetic eight-shaft twill](examples/eight-shaft-twill.wif). The combined edit changes warp end 8 to shaft 7 and pick 2 to treadle 3. It passes a repeated limit of five crossings. The resulting WIF changes only those two numeric tokens.
@@ -177,6 +194,21 @@ if (-not $proof.data.passed) { throw 'Eight-shaft candidate failed verification'
 $saved = Invoke-Weave commit --operation-id commit-eight --ref $candidate.ref --evidence $proof.artifact_id
 Invoke-Weave export --operation-id export-eight --ref $saved.ref --out "$demo/edited-eight.wif"
 ```
+
+### Compare an export with approved edits
+
+This command is available in the development checkout. Install from source to try it. Use the original supported WIF and the exported file from the first workflow.
+
+```powershell
+$allowed = '[{"section":"THREADING","index":3,"value":1},{"section":"TREADLING","index":2,"value":4}]'
+& $adp compare-edits --original examples/repeat-boundary.wif --exported "$demo/edited.wif" --allowed-edits $allowed
+```
+
+List each required final assignment once. In `THREADING`, the one-based `index` is the warp end and `value` is its shaft. In `TREADLING`, they are the pick and treadle. `[]` requires byte identity. An assignment that already has the approved value retains its original numeric spelling.
+
+A completed comparison returns `ok: true`. Accept the file only if `result.matches` is also true. A mismatch reports `first_mismatch` using a zero-based byte offset and a one-based line and byte column in the expected export. `expected_byte` and `exported_byte` are integers or `null` at EOF. Invalid originals or rules and file I/O errors return `ok: false`.
+
+Compare `result.original_sha256` with the original revision's import digest and `result.exported_sha256` with the export receipt when connecting the check to a workspace. The command does not access that workspace or write either input. Repeating it with the same file bytes and rules gives the same result. Both files are limited to 1 MiB. The comparison checks preservation of all other bytes and the approved final assignments. Use `verify` separately to check floats.
 
 ## Verify the package
 

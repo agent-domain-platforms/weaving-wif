@@ -53,7 +53,11 @@ def source_bytes(path: str) -> bytes:
 
 def preflight(path: str) -> dict:
     raw = source_bytes(path)
-    loaded = wif.load(raw)
+    try:
+        loaded = wif.load(raw)
+    except wif.Rejected as error:
+        error.details["input_sha256"] = wif.sha(raw)
+        raise
     return {"profile": loaded.domain.profile, "sha256": wif.sha(raw), "domain": asdict(loaded.domain),
             "diagnostics": loaded.diagnostics}
 
@@ -227,11 +231,15 @@ class Workspace:
                 "changes": report["changes"], "changed_cells": report["changed_cells"],
                 "no_op": raw == source["raw"]}
 
-    def _search(self, ref: str, choices: dict, max_float: int, periodic_ends: bool, periodic_picks: bool) -> dict:
+    def _search(self, ref: str, choices: dict, max_float: int, periodic_ends: bool, periodic_picks: bool,
+                protected: tuple[tuple[int, int], ...] = ()) -> dict:
         source, parent = self._current_base(ref)
         domain = wif.load(source["raw"]).domain
         policy = {"max_float": max_float, "periodic_ends": periodic_ends, "periodic_picks": periodic_picks}
-        ranked = wif.search_treadling(domain, {int(pick): values for pick, values in choices.items()}, policy)
+        ranked = wif.search_treadling(domain, {int(pick): values for pick, values in choices.items()}, policy,
+                                      protected=protected)
+        if protected:
+            ranked.update(protected_crossings=[list(position) for position in protected], protected_index_base=1)
         return {"input_ref": ref, "parent_revision": parent, "sha256": source["sha256"],
                 "profile": domain.profile, "policy": policy, **ranked}
 

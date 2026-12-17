@@ -11,7 +11,7 @@ import re
 import sqlite3
 
 from . import wif
-from .state import Workspace, RequestError, encoded, failure, preflight, success
+from .state import Workspace, RequestError, encoded, failure, preflight, source_bytes, success
 
 
 class JsonParser(argparse.ArgumentParser):
@@ -32,6 +32,11 @@ def _parser():
     target.add_argument("--ref")
     target.add_argument("--draft")
 
+    compare = commands.add_parser("compare-edits", help="check that a WIF export contains exactly the approved edits")
+    compare.add_argument("--original", type=Path, required=True)
+    compare.add_argument("--exported", type=Path, required=True)
+    compare.add_argument("--allowed-edits", required=True, help="JSON array of section, index and value objects")
+
     import_command = commands.add_parser("import", help="import as an immutable revision")
     import_command.add_argument("--input", type=Path, required=True)
     import_command.add_argument("--sha256", help="optional expected source digest")
@@ -46,6 +51,7 @@ def _parser():
     search.add_argument("--max-float", required=True, type=int, help="maximum float length in crossings")
     search.add_argument("--periodic-ends", action="store_true")
     search.add_argument("--periodic-picks", action="store_true")
+    search.add_argument("--protect", help="JSON array of one-based [pick, warp end] pairs to preserve")
 
     rethread = commands.add_parser("rethread", help="change the shaft of one warp end from the head or a current candidate")
     rethread.add_argument("--ref", required=True)
@@ -118,6 +124,33 @@ def _parse_choices(source: str) -> dict:
     return choices
 
 
+def _parse_protected_crossings(source: str) -> tuple[tuple[int, int], ...]:
+    message = "Provide a JSON array of one-based [pick, warp end] pairs."
+    try:
+        positions = json.loads(source)
+    except (ValueError, RecursionError):
+        raise RequestError("INVALID_PROTECTED_CROSSINGS", message) from None
+    if not isinstance(positions, list) or any(
+        not isinstance(pair, list) or len(pair) != 2 or any(type(index) is not int for index in pair)
+        for pair in positions
+    ):
+        raise RequestError("INVALID_PROTECTED_CROSSINGS", message)
+    return tuple(sorted((pick, end) for pick, end in positions))
+
+
+def _parse_allowed_edits(source: str):
+    def unique_fields(pairs):
+        fields = dict(pairs)
+        if len(fields) != len(pairs):
+            raise ValueError("duplicate edit field")
+        return fields
+
+    try:
+        return json.loads(source, object_pairs_hook=unique_fields)
+    except (ValueError, RecursionError):
+        raise RequestError("INVALID_ALLOWED_EDITS", "Use a JSON array of edit objects with unique fields.") from None
+
+
 def _execute(args):
     if args.version:
         return success({"name": "agent-domain-weaving", "version": version("agent-domain-weaving"), "profile": wif.PROFILE_VERSION})
@@ -127,6 +160,10 @@ def _execute(args):
         raise RequestError("COMMAND_REQUIRED", "Choose a command. Use --help to see options.")
     if args.command == "inspect" and args.input is not None:
         return success(preflight(str(args.input)))
+    if args.command == "compare-edits":
+        edits = _parse_allowed_edits(args.allowed_edits)
+        original = wif.load(source_bytes(str(args.original)))
+        return success(wif.compare_edits(original, source_bytes(str(args.exported)), edits))
     if args.state is None:
         raise RequestError("WORKSPACE_REQUIRED", "Pass --state DIR before the command.")
 
@@ -139,6 +176,12 @@ def _execute(args):
         request["edits"] = _parse_edits(request["edits"])
     if args.command == "search":
         request["choices"] = _parse_choices(request["choices"])
+        protect = request.pop("protect")
+        if protect is not None:
+            positions = _parse_protected_crossings(protect)
+            # An empty list must retain the fingerprint of existing search receipts.
+            if positions:
+                request["protected"] = positions
     if args.command == "export":
         output = request["out"]
         request["out"] = str(output.parent.resolve() / output.name)

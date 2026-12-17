@@ -2,188 +2,188 @@
   "schema_version": "1",
   "canonical_repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
   "package": {
-    "tag": "v0.1.0-alpha.9",
-    "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+    "tag": "v0.1.0-alpha.10",
+    "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
     "path": "packages/weaving"
   },
   "catalog": {
-    "tag": "v0.1.0-alpha.9",
-    "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+    "tag": "v0.1.0-alpha.10",
+    "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
     "path": "capabilities.json"
   },
   "skill": {
-    "tag": "skills-v0.1.4",
-    "commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+    "tag": "skills-v0.1.5",
+    "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
     "path": "skills/wif-weaving"
   },
   "example": {
-    "tag": "skills-v0.1.4",
-    "commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+    "tag": "skills-v0.1.5",
+    "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
     "path": "examples/verified/weaving",
     "catalog": "site/catalog.json"
   },
   "generator": {
     "path": "tools/build_domain_distributions.py",
-    "sha256": "6f7ab80f063cfb06d3305cb5fb286cdbb9f70a0b4ae536ecbe70fbc72b25d1b9"
+    "sha256": "29a20bbaad9a6d4652e40a33fffc1d037ee7625fb1a181d51a95f60a418244c7"
   },
   "files": {
     ".gitattributes": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": ".gitattributes",
       "sha256": "79fba5133d12b0c2ccfb1142a45c1704fc7724ea024272f5b0a67bb7730965fd"
     },
     ".gitignore": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": ".gitignore",
       "sha256": "1fdeb0425839191c2c45a87053979718d505604bc9d51ea6b7536dad27b62804"
     },
     "LICENSE": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "LICENSE",
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "README.md": {
-      "sha256": "81a3e415d49abc5743e3526f7f4d89ece6469cff2ffcba945370e275eb713030"
+      "sha256": "2a1a80ca3a0a37a060ae1a2f0704f45892da9466ec458dd693f51783e2f4c7ba"
     },
     "capabilities.json": {
-      "sha256": "1a8c8890f227303374b70eca97586e32fae2190b3a5bab927a6ba1efda0a0b66"
+      "sha256": "60c0343668661e360e97c9feab14fa006c6f13f2f550a30ccba382a5ed6b9462"
     },
     "examples/verified/weaving/README.md": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "examples/verified/weaving/README.md",
       "sha256": "eea2f43aa16e2683cd2c62471d14446f1e5abfb3432465afea1da8c4300ea185"
     },
     "examples/verified/weaving/run.py": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "examples/verified/weaving/run.py",
       "sha256": "2b03f9f5cc2123fa557587cb9deea49eab8aa8d62caa32bc5c5b4db4cef6ac77"
     },
     "examples/verified/weaving/sample/byte-check.json": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "examples/verified/weaving/sample/byte-check.json",
       "sha256": "3bf93a40376af7502442837446c1f65fcb9fe967e2ac580e35d98df1e77aad7e"
     },
     "examples/verified/weaving/sample/edited.wif": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "examples/verified/weaving/sample/edited.wif",
       "sha256": "7a7b828d454e8782cb215aa44e7caad10f6594c5ecbecdfc7132733c0fd6fe66"
     },
     "examples/verified/weaving/sample/float-check.json": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "examples/verified/weaving/sample/float-check.json",
       "sha256": "f635b824d90228c9d5195291a35a255185205d5e5a63ffc825678b3dcc481e5a"
     },
     "examples/verified/weaving/sample/workflow-result.json": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "examples/verified/weaving/sample/workflow-result.json",
-      "sha256": "8bdb864c959bb9e88776849bc661ef9ab17911330e16379d6d014f2544bf6c4a"
+      "sha256": "d6c868e4f602cc8817e68a25083ab96ff871882dfff07f20e04c0d5f4aa08231"
     },
     "first-check.json": {
-      "sha256": "3422d43e7e789328a4948dbaf7c3613dbc07ea6deeef7d5e9a3fc241788831ae"
+      "sha256": "94e7461e7d1cf896c6ed3b9aa29454e4580dea7ad6511f7959174be2512d4ee1"
     },
     "packages/weaving/LICENSE": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/weaving/LICENSE",
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "packages/weaving/MANIFEST.in": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/weaving/MANIFEST.in",
       "sha256": "4f82cca48d21d3f55fd7f60b6cb73ec95ef58a78b90f895b3bbe1ab9d8f16723"
     },
     "packages/weaving/README.md": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/weaving/README.md",
-      "sha256": "b3705314dcddf8954562cae71053a0bbab507353f0e5594ff98e70c42b34b48a"
+      "sha256": "6fd057ad9df112a473ddab1a7e36db0ba91f4b770b906d2661026ccaf4e05f63"
     },
     "packages/weaving/THIRD_PARTY_NOTICES.md": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/weaving/THIRD_PARTY_NOTICES.md",
       "sha256": "868c47f6fcd65761b9c5e3ce04e413b296b565c1fde3eb98fedea2e6ee9eb05b"
     },
     "packages/weaving/examples/eight-shaft-twill.wif": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/weaving/examples/eight-shaft-twill.wif",
       "sha256": "6f591e50e89dd11f93e9b8eef487d5802e8a6dad9f3d5dcdead2461053439bb6"
     },
     "packages/weaving/examples/repeat-boundary.wif": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/weaving/examples/repeat-boundary.wif",
       "sha256": "b7796096347941d3cee3a822dafa930781034577dd68012d9cb34f8b49764d7e"
     },
     "packages/weaving/examples/shaft-reassignment-task.md": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/weaving/examples/shaft-reassignment-task.md",
       "sha256": "dc4e7a4b95e80540ab0d7c9172334c97ecd800aff4f126948001f39830e4a61a"
     },
     "packages/weaving/pyproject.toml": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/weaving/pyproject.toml",
-      "sha256": "192cc420935fd8a78decee1bf42c173c54e39d6b33ff5a041faf0d47df1acc57"
+      "sha256": "a6ab5be0ebbae2bfaab623c17b65534831303685018b8a5e19d33e877712c4c4"
     },
     "packages/weaving/release-notes.md": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/weaving/release-notes.md",
       "sha256": "c58781714232fc998710d01ba8494bcfd9cc4c862cb66f841b833e0ad3ba8fe9"
     },
     "packages/weaving/src/agent_domain_weaving/__init__.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/weaving/src/agent_domain_weaving/__init__.py",
       "sha256": "c7010e61475254d49decf0d1faab2603239220f98af586c7d8bd8264d8fcaa59"
     },
     "packages/weaving/src/agent_domain_weaving/__main__.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/weaving/src/agent_domain_weaving/__main__.py",
       "sha256": "849162808fbd2f320a8657b71cf69ef03039b5e2992f011e81f7c71cb2a678d1"
     },
     "packages/weaving/src/agent_domain_weaving/capability.json": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/weaving/src/agent_domain_weaving/capability.json",
-      "sha256": "9e0bbf9d7da8cd048923d13a639f3602710e4b5c21388e0f932a7205922afa81"
+      "sha256": "6f8910a42da504f639edc89ef0f876042687387ba75eff334932690e79ce1733"
     },
     "packages/weaving/src/agent_domain_weaving/cli.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/weaving/src/agent_domain_weaving/cli.py",
-      "sha256": "bd5b98b91a3f501b69c3159baaaf1db19708c8c48cb7073b771eba4aa29dc28d"
+      "sha256": "309dde65e652028b16129c4e05134ee1fab9ce2e46b3371329c9674333b32a47"
     },
     "packages/weaving/src/agent_domain_weaving/state.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/weaving/src/agent_domain_weaving/state.py",
-      "sha256": "24b82994dc2ce6450686a5942b4d7c58fc99d089f46902a7740f5db885b72f70"
+      "sha256": "19747d61dd799a592e29ed374d3dbecfd201f83a0aadf36316d8600a75535cd0"
     },
     "packages/weaving/src/agent_domain_weaving/wif.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/weaving/src/agent_domain_weaving/wif.py",
-      "sha256": "77a1829f3b24803d09413d0bc189f8e96bfb38466f8d6725ba2fb3169d11a524"
+      "sha256": "747ef185f1066831e6fe11b5337c70d06c00dd633c0f7daae11cedd14be06572"
     },
     "packages/weaving/tests/check_upgrade.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/weaving/tests/check_upgrade.py",
       "sha256": "793c12447d5f557d80e83022ccf2e7b8d2c0a659fbc04f080efe3735076859c2"
     },
     "packages/weaving/tests/test_cli.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/weaving/tests/test_cli.py",
-      "sha256": "8face7348df04a0828c00606bfe925ebc5a06a71f28230d0a6431de5284b437a"
+      "sha256": "11fc6540d3f77fb98538ab8b5d9fcfb4170a6b5f6ad29b1b461df0c2199ccc45"
     },
     "skills/wif-weaving/SKILL.md": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "skills/wif-weaving/SKILL.md",
-      "sha256": "17b8d9e0bd1f910496627ad8cd7c82c25a53c7a7f963661a94421f37622629e2"
+      "sha256": "e34a692fbeed299e1d18cc9cb866cb36336365413a78e354012a9f4298b43e04"
     },
     "tools/source_cli.py": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "tools/source_cli.py",
       "sha256": "4b3b73d1a6955bd15e971686e3090db15ce460d494856a1a655e6322ac35da5e"
     },
     "tools/try_workflow.py": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "tools/try_workflow.py",
       "sha256": "16feeb3a8241e082d9e58435a8801018b48acac05dcab6a31402b2d811c48caf"
     }
   },
   "first_check": {
-    "base_commit": "5eaaacf58e575ce589e3daa7192fdf0daaa77772",
+    "base_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
     "base_path": "site/tasks/weaving/first-check.json",
     "inputs_path": "docs/first-checks/inputs/weaving.json",
     "inputs_sha256": "17da36cc00ff22ee4f87bb65160c84e795bfaf669df68255bd931b75782cc987",

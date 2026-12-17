@@ -7,6 +7,7 @@ from contextlib import closing
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import sqlite3
 import subprocess
@@ -58,9 +59,10 @@ class WeavingCliTests(unittest.TestCase):
         self.source = FIXTURE.read_bytes()
         self.source_path.write_bytes(self.source)
 
-    def cli(self, *args, error=None):
+    def cli(self, *args, error=None, with_state=True):
+        workspace = ["--state", str(self.state)] if with_state else []
         process = subprocess.run(
-            [self.entrypoint, "--state", str(self.state), *map(str, args)],
+            [self.entrypoint, *workspace, *map(str, args)],
             cwd=self.sandbox,
             capture_output=True,
             encoding="utf-8",
@@ -95,6 +97,45 @@ class WeavingCliTests(unittest.TestCase):
     def verify(self, identifier, reference, *flags):
         return self.operation("verify", identifier, "--ref", reference, *flags)["result"]
 
+    def test_inspect_rejection_hash_covers_only_a_complete_input_read(self):
+        valid = [(self.source, 4), (EIGHT_SHAFT.read_bytes(), 8)]
+        for raw, shafts in valid:
+            with self.subTest(shafts=shafts):
+                self.source_path.write_bytes(raw)
+                result = self.cli("inspect", "--input", self.source_path)["result"]
+                self.assertEqual(result["profile"], f"preserving-{shafts}shaft-v0.1")
+                self.assertEqual(result["sha256"], hashlib.sha256(raw).hexdigest())
+
+        limit = 1024 * 1024
+        max_size_comment = b";" + b"x" * (limit - 1)
+        for raw, code in (
+            (b"", "WIF_HEADER_REQUIRED"),
+            (self.source.replace(b"Shafts=4", b"Shafts=6", 1), "UNSUPPORTED_SHAFT_COUNT"),
+            (b"[WIF\n", "MALFORMED_SECTION"),
+            (max_size_comment, "WIF_HEADER_REQUIRED"),
+        ):
+            with self.subTest(code=code, byte_count=len(raw)):
+                self.source_path.write_bytes(raw)
+                response = self.cli("inspect", "--input", self.source_path, error=code)
+                self.assertEqual(response["error"]["details"]["input_sha256"], hashlib.sha256(raw).hexdigest())
+                self.assertEqual(self.source_path.read_bytes(), raw)
+
+        self.source_path.write_bytes(max_size_comment + b"x")
+        oversize = self.cli("inspect", "--input", self.source_path, error="INPUT_SIZE_LIMIT")
+        unread = self.cli("inspect", "--input", self.sandbox / "absent.wif", error="FILE_IO_ERROR")
+        for response in (oversize, unread):
+            self.assertNotIn("input_sha256", response["error"]["details"])
+        self.assertFalse(self.state.exists())
+
+        self.source_path.write_bytes(b"")
+        invalid_import = self.operation("import", "empty-source", "--input", self.source_path, error="WIF_HEADER_REQUIRED")
+        invalid_compare = self.cli("compare-edits", "--original", self.source_path, "--exported", self.source_path,
+                                   "--allowed-edits", "[]", error="WIF_HEADER_REQUIRED")
+        missing_ref = self.cli("inspect", "--ref", "absent", error="REF_NOT_FOUND")
+        for response in (invalid_import, invalid_compare, missing_ref):
+            self.assertNotIn("input_sha256", response["error"]["details"])
+        self.assertEqual(self.source_path.read_bytes(), b"")
+
     def test_color_range_allows_boundary_spacing_but_rejects_split_digits(self):
         original = self.cli("inspect", "--input", self.source_path)["result"]["domain"]
         good = self.source.replace(b"Range=0,255", b"Range=0\t, \t255\t; range comment")
@@ -127,7 +168,10 @@ class WeavingCliTests(unittest.TestCase):
             with self.subTest(axis=axis, default="absent"):
                 self.source_path.write_bytes(sparse_without_default)
                 error = self.cli("inspect", "--input", self.source_path, error="MISSING_FIELD")["error"]
-                self.assertEqual(error["details"], {"section": axis.upper(), "key": "color", "kind": "invalid"})
+                self.assertEqual(error["details"], {
+                    "section": axis.upper(), "key": "color", "kind": "invalid",
+                    "input_sha256": hashlib.sha256(sparse_without_default).hexdigest(),
+                })
             with self.subTest(axis=axis, default=default):
                 self.source_path.write_bytes(sparse_without_default.replace(header, header + f"Color={default}\n".encode()))
                 result = self.cli("inspect", "--input", self.source_path)["result"]
@@ -153,7 +197,10 @@ class WeavingCliTests(unittest.TestCase):
         self.assertNotEqual(without_developers, source)
         self.source_path.write_bytes(without_developers)
         error = self.cli("inspect", "--input", self.source_path, error="MISSING_FIELD")["error"]
-        self.assertEqual(error["details"], {"section": "WIF", "key": "developers", "kind": "invalid"})
+        self.assertEqual(error["details"], {
+            "section": "WIF", "key": "developers", "kind": "invalid",
+            "input_sha256": hashlib.sha256(without_developers).hexdigest(),
+        })
 
     def test_rethread_help_with_redirected_cp949_output(self):
         process = subprocess.run(
@@ -372,6 +419,90 @@ class WeavingCliTests(unittest.TestCase):
         self.assertEqual(self.source_path.read_bytes(), self.source)
         self.assertEqual(self.cli("inspect", "--draft", original["draft_id"])["result"]["ref"], committed["ref"])
 
+    def test_compare_edits_respects_approved_values_and_locates_extra_comment(self):
+        self.source = self.source.replace(b"\r\n", b"\n")
+        self.source_path.write_bytes(self.source)
+        expected = self.source.replace(b"2=2\n3=3\n4=4", b"2=2\n3=1\n4=4")
+        expected = expected.replace(b"[TREADLING]\n1=1\n2=2", b"[TREADLING]\n1=1\n2=4")
+        self.assertEqual(sum(before != after for before, after in zip(self.source, expected)), 2)
+        output = self.sandbox / "approved.wif"
+        output.write_bytes(expected)
+        edits = '[{"section":"THREADING","index":3,"value":1},{"section":"TREADLING","index":2,"value":4}]'
+        args = ("compare-edits", "--original", self.source_path, "--exported")
+        success = self.cli(*args, output, "--allowed-edits", edits, with_state=False)["result"]
+        self.assertTrue(success["matches"])
+        self.assertEqual(success["profile"], "preserving-4shaft-v0.1")
+        self.assertEqual(success["changes"], [
+            {"section": "THREADING", "index": 3, "before": 3, "after": 1},
+            {"section": "TREADLING", "index": 2, "before": 2, "after": 4},
+        ])
+        self.assertEqual(success["original_sha256"], hashlib.sha256(self.source).hexdigest())
+        self.assertEqual(success["expected_sha256"], hashlib.sha256(expected).hexdigest())
+        self.assertEqual(success["exported_sha256"], success["expected_sha256"])
+        self.assertIsNone(success["first_mismatch"])
+        self.assertEqual(self.cli(*args, output, "--allowed-edits", edits)["result"], success)
+        self.assertFalse(self.state.exists())
+
+        changed = expected.replace(b"keep the spacing", b"Keep the spacing")
+        tampered = self.sandbox / "extra-comment.wif"
+        tampered.write_bytes(changed)
+        mismatch = self.cli(*args, tampered, "--allowed-edits", edits, with_state=False)["result"]
+        self.assertFalse(mismatch["matches"])
+        self.assertEqual(mismatch["first_mismatch"], {
+            "byte_offset": expected.index(b"keep the spacing"), "line": 65, "byte_column": 10,
+            "expected_byte": ord("k"), "exported_byte": ord("K"), "coordinate_basis": "expected_export",
+        })
+        self.assertEqual(mismatch["exported_sha256"], hashlib.sha256(changed).hexdigest())
+        missing = self.cli(*args, self.source_path, "--allowed-edits", edits, with_state=False)["result"]
+        self.assertFalse(missing["matches"])
+        self.assertEqual(missing["first_mismatch"]["expected_byte"], ord("1"))
+        self.assertEqual(missing["first_mismatch"]["exported_byte"], ord("3"))
+        self.assertEqual(output.read_bytes(), expected)
+        self.assertEqual(tampered.read_bytes(), changed)
+        self.assertEqual(self.source_path.read_bytes(), self.source)
+
+    def test_compare_edits_handles_token_width_and_invalid_approvals(self):
+        source = self.source.replace(b"\r\n", b"\n")
+        source = source.replace(b"[THREADING]\n1=1\n2=2\n3=3", b"[THREADING]\n1=1\n2=2\n3=003")
+        self.source_path.write_bytes(b"\xef\xbb\xbf; caf\xc3\xa9\r\n" + source.replace(b"\n", b"\r\n"))
+        original = self.source_path.read_bytes()
+        expected = original.replace(b"\r\n3=003\r\n", b"\r\n3=1\r\n")
+        output = self.sandbox / "shorter-token.wif"
+        output.write_bytes(expected)
+        args = ("compare-edits", "--original", self.source_path, "--exported")
+        edits = '[{"section":"THREADING","index":3,"value":1}]'
+        self.assertTrue(self.cli(*args, output, "--allowed-edits", edits, with_state=False)["result"]["matches"])
+        noop = self.cli(*args, self.source_path, "--allowed-edits", edits.replace('"value":1', '"value":3'),
+                        with_state=False)["result"]
+        self.assertTrue(noop["matches"])
+        self.assertEqual(noop["changes"], [])
+
+        altered = expected.replace(b"keep the spacing", b"Keep the spacing")
+        output.write_bytes(altered)
+        result = self.cli(*args, output, "--allowed-edits", edits, with_state=False)["result"]
+        self.assertFalse(result["matches"])
+        self.assertEqual(result["first_mismatch"], {
+            "byte_offset": expected.index(b"keep the spacing"), "line": 66, "byte_column": 10,
+            "expected_byte": ord("k"), "exported_byte": ord("K"), "coordinate_basis": "expected_export",
+        })
+        output.write_bytes(expected + b"\r\n")
+        appended = self.cli(*args, output, "--allowed-edits", edits, with_state=False)["result"]["first_mismatch"]
+        self.assertEqual(appended["byte_offset"], len(expected))
+        self.assertIsNone(appended["expected_byte"])
+        self.assertEqual(appended["exported_byte"], 13)
+        for approval, code in (
+            ('[{"section":"THREADING","index":3,"value":true}]', "INVALID_ALLOWED_EDITS"),
+            ('[{"section":"THREADING","index":3,"value":5}]', "INVALID_SHAFT"),
+            ('[{"section":"TREADLING","index":5,"value":4}]', "INVALID_PICK"),
+            ('[{"section":"THREADING","index":3,"value":1,"value":2}]', "INVALID_ALLOWED_EDITS"),
+            (json.dumps(json.loads(edits) * 2), "DUPLICATE_EDIT"),
+        ):
+            with self.subTest(approval=approval):
+                self.cli(*args, output, "--allowed-edits", approval, with_state=False, error=code)
+        self.assertEqual(self.source_path.read_bytes(), original)
+        self.assertEqual(output.read_bytes(), expected + b"\r\n")
+        self.assertFalse(self.state.exists())
+
     def test_noop_keeps_original_bytes_and_unsupported_input_is_rejected(self):
         original = self.import_source()
         candidate = self.operation("patch", "noop", "--ref", original["ref"], "--edits", '{"4":1}')["result"]
@@ -458,6 +589,106 @@ class WeavingCliTests(unittest.TestCase):
         self.operation("search", "stale-search", "--ref", ref, "--choices", '{"2":[4]}', *policy, error="STALE_REVISION")
         self.assertEqual(self.source_path.read_bytes(), self.source)
 
+    def test_search_capability_matches_help_and_both_rejection_forms(self):
+        card = self.cli("capabilities", with_state=False)["result"]["commands"]["search"]
+        help_result = subprocess.run([self.entrypoint, "search", "--help"], cwd=self.sandbox,
+                                     capture_output=True, encoding="utf-8", check=True, timeout=30)
+        help_flags = set(re.findall(r"(?m)^[ \t]+(--[a-z-]+)\b", help_result.stdout))
+        declared_flags = {flag.split()[0] for flag in card["required"] + card["optional"]}
+        self.assertTrue(card["operation_id_required"])
+        self.assertEqual(help_flags, declared_flags | {"--operation-id"})
+        protection = card["protected_crossings"]
+        self.assertIn(protection["option"], card["optional"])
+
+        original = self.import_source()
+        branch = self.operation("rethread", "card-thread", "--ref", original["ref"], "--end", 3,
+                                "--shaft", 1)["result"]["ref"]
+        request = ("--ref", branch, "--choices", '{"2":[1,4]}', "--max-float", "3",
+                   "--periodic-ends", "--periodic-picks")
+        ordinary = self.operation("search", "card-float", *request)["result"]
+        guarded = self.operation("search", "card-protected", *request, "--protect", "[[2,4]]")["result"]
+        self.assertEqual(set(ordinary), set(card["result_fields"]))
+        self.assertEqual(set(guarded), set(card["result_fields"] + protection["result_fields_when_nonempty"]))
+        self.assertEqual(ordinary["passing"], guarded["passing"])
+        self.assertEqual(len(ordinary["passing"]), 1)
+        self.assertEqual(set(ordinary["passing"][0]), set(card["passing_fields"]))
+
+        variants = card["rejected_variants"]
+        self.assertEqual(variants["float_limit"]["fields"], card["rejected_fields"])
+        self.assertEqual(variants["protected_crossing_changed"]["fields"], protection["rejection"]["fields"])
+        self.assertEqual(variants["protected_crossing_changed"]["match"]["equals"], protection["rejection"]["reason"])
+        for name, report in (("float_limit", ordinary), ("protected_crossing_changed", guarded)):
+            with self.subTest(variant=name):
+                self.assertEqual(len(report["rejected"]), 1)
+                row = report["rejected"][0]
+                self.assertEqual(set(row), set(variants[name]["fields"]))
+                matching = []
+                for variant, description in variants.items():
+                    match = description["match"]
+                    value = row.get(match["pointer"].removeprefix("/"))
+                    if "equals" in match:
+                        matches = value == match["equals"]
+                    else:
+                        self.assertEqual(match["type"], "object")
+                        matches = isinstance(value, dict)
+                    if matches:
+                        matching.append(variant)
+                self.assertEqual(matching, [name])
+
+    def test_search_protects_crossings_without_updating_draft(self):
+        original = self.import_source()
+        threaded = self.operation("rethread", "protected-threading", "--ref", original["ref"], "--end", 3,
+                                  "--shaft", 1)["result"]
+        finite = ("--ref", threaded["ref"], "--choices", '{"2":[4,2,1,3]}', "--max-float", "4")
+        unprotected = self.operation("search", "ordinary-ranking", *finite)
+        self.assertEqual([entry["edits"] for entry in unprotected["result"]["passing"]],
+                         [{}, {"2": 3}, {"2": 4}, {"2": 1}])
+        self.assertEqual(self.operation("search", "empty-protection", *finite, "--protect", "[]")["result"],
+                         unprotected["result"])
+        self.assertEqual(self.operation("search", "ordinary-ranking", *finite, "--protect", "[]"),
+                         {**unprotected, "replayed": True})
+
+        periodic = ("--ref", threaded["ref"], "--choices", '{"2":[1,4]}', "--max-float", "3",
+                    "--periodic-ends", "--periodic-picks")
+        locked = self.operation("search", "protected", *periodic, "--protect", "[[2,3],[2,1],[2,2]]")
+        changed = [
+            {"pick": 2, "end": 1, "before": 0, "after": 1},
+            {"pick": 2, "end": 2, "before": 1, "after": 0},
+            {"pick": 2, "end": 3, "before": 0, "after": 1},
+        ]
+        self.assertEqual(locked["result"]["evaluated"], 2)
+        self.assertEqual(locked["result"]["passing"], [])
+        self.assertEqual(locked["result"]["protected_crossings"], [[2, 1], [2, 2], [2, 3]])
+        self.assertEqual(locked["result"]["protected_index_base"], 1)
+        self.assertEqual(locked["result"]["input_ref"], threaded["ref"])
+        self.assertEqual(locked["result"]["sha256"], threaded["sha256"])
+        self.assertEqual(locked["result"]["rejected"], [
+            {"edits": {"2": treadle}, "reason": "protected_crossing_changed", "crossings": changed}
+            for treadle in (1, 4)
+        ])
+        self.assertEqual(self.operation("search", "protected", *periodic, "--protect", "[[2,1],[2,2],[2,3]]"),
+                         {**locked, "replayed": True})
+        self.operation("search", "protected", *periodic, "--protect", "[[2,4]]", error="OPERATION_ID_CONFLICT")
+        partial = self.operation("search", "protected-allow-four", *periodic, "--protect", "[[2,4]]")["result"]
+        self.assertEqual(partial["passing"], [{"edits": {"2": 4}, "changed_picks": 1, "changed_cells": 3,
+                                              "longest_float": 3}])
+        self.assertEqual(partial["rejected"], [{"edits": {"2": 1}, "reason": "protected_crossing_changed",
+                                               "crossings": [{"pick": 2, "end": 4, "before": 0, "after": 1}]}])
+        for index, (bad, code) in enumerate((
+            ("[[2,true]]", "INVALID_PROTECTED_CROSSINGS"),
+            ("[[2,5]]", "INVALID_PROTECTED_CROSSING"),
+            ("[[0,3]]", "INVALID_PROTECTED_CROSSING"),
+            ("[[2,3],[2,3]]", "DUPLICATE_PROTECTED_CROSSING"),
+        )):
+            with self.subTest(bad=bad):
+                self.operation("search", f"bad-protection-{index}", *periodic, "--protect", bad, error=code)
+        self.assertEqual(self.cli("status", "--operation-id", "protected")["result"]["receipt"], locked)
+        with closing(sqlite3.connect(self.state / "workspace.sqlite3")) as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM snapshots").fetchone()[0], 2)
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM artifacts").fetchone()[0], 0)
+        self.assertEqual(self.cli("inspect", "--draft", original["draft_id"])["result"]["ref"], original["ref"])
+        self.assertEqual(self.source_path.read_bytes(), self.source)
+
     def test_eight_shafts_preserve_colors_metadata_and_untouched_bytes(self):
         self.source = EIGHT_SHAFT.read_bytes()
         self.source_path.write_bytes(self.source)
@@ -493,6 +724,18 @@ class WeavingCliTests(unittest.TestCase):
         domain = self.cli("inspect", "--input", exported)["result"]["domain"]
         self.assertEqual(domain["warp_colors"], [1, 1, 1, 3, 1, 1, 1, 3])
         self.assertEqual(domain["weft_colors"], [2, 3, 2, 2, 2, 2, 2, 2])
+
+        database = self.state / "workspace.sqlite3"
+        state_before = database.read_bytes()
+        comparison = self.cli(
+            "compare-edits", "--original", self.source_path, "--exported", exported,
+            "--allowed-edits", '[{"section":"THREADING","index":8,"value":7},{"section":"TREADLING","index":2,"value":3}]',
+        )["result"]
+        self.assertTrue(comparison["matches"])
+        self.assertEqual(comparison["profile"], profile)
+        self.assertEqual(comparison["original_sha256"], original["sha256"])
+        self.assertEqual(comparison["exported_sha256"], commit["sha256"])
+        self.assertEqual(database.read_bytes(), state_before)
 
         for index, (previous, invalid, code) in enumerate((
             (b"Shafts=8", b"Shafts=6", "UNSUPPORTED_SHAFT_COUNT"),
