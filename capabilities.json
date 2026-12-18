@@ -201,7 +201,7 @@
   },
   "first_check": {
     "path": "first-check.json",
-    "sha256": "94e7461e7d1cf896c6ed3b9aa29454e4580dea7ad6511f7959174be2512d4ee1",
+    "sha256": "e1dfa996100fd8dc7052d840e22f72a6cdca038a866d742c64853fce23c29aed",
     "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/weaving/#your-files",
     "version_check": {
       "argv": [
