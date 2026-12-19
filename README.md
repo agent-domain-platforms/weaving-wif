@@ -6,7 +6,7 @@ Edit threading and treadling in a four- or eight-shaft WIF. Check the weaving dr
 
 Treadle 1 at pick 2 leaves an unbounded warp float. Treadle 4 passes the three-crossing limit on both faces. This example uses synthetic inputs.
 
-[float-check.json](examples/verified/weaving/sample/float-check.json) · [edited.wif](examples/verified/weaving/sample/edited.wif) · [How to check both sides of a repeating draft and preserve unedited WIF bytes](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.6/examples/decisions/weaving) · [Check results](examples/verified/weaving/sample/workflow-result.json) · [How it works](examples/verified/weaving/README.md)
+[float-check.json](examples/verified/weaving/sample/float-check.json) · [edited.wif](examples/verified/weaving/sample/edited.wif) · [How to check both sides of a repeating draft and preserve unedited WIF bytes](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.7/examples/decisions/weaving) · [Check results](examples/verified/weaving/sample/workflow-result.json) · [How it works](examples/verified/weaving/README.md)
 
 Search for treadling changes that meet float limits across repeat boundaries. Edit a four- or eight-shaft WIF while preserving metadata and color assignments.
 
